@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curiosidades de Cananéia - O Primeiro Povoado do Brasil</title>
+  <style>
+    /* ==========================================================================
+       1. VARIÁVEIS E RESET (CSS Moderno)
+       ========================================================================== */
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --accent: #f59e0b;
+      --bg-body: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 3rem;
+    }
+
+    /* ==========================================================================
+       2. HEADER E HERO SECTION
+       ========================================================================== */
+    header {
+      background: linear-gradient(135deg, #0284c7 0%, #0f172a 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 4rem 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.025em;
+    }
+
+    header p {
+      font-size: 1.125rem;
+      color: #bae6fd;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* ==========================================================================
+       3. NAVEGAÇÃO E FILTROS
+       ========================================================================== */
+    .filter-container {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-filter {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.6rem 1.25rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-filter:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-filter.active {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* ==========================================================================
+       4. GRID DE CURIOSIDADES (CARDS)
+       ========================================================================== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .card-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      background-color: #e0f2fe;
+      color: var(--primary-dark);
+    }
+
+    .card-icon {
+      font-size: 1.5rem;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--text-main);
+    }
+
+    .card-body {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .card-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-like {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .btn-like:hover, .btn-like.liked {
+      color: #ef4444;
+    }
+
+    /* ==========================================================================
+       5. FOOTER
+       ========================================================================== */
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Descomplicando Cananéia</h1>
+    <p>Explore as curiosidades históricas, geográficas e culturais da cidade mais antiga do Brasil.</p>
+  </header>
+
+  <main class="container">
+    <!-- Filtros de Categoria -->
+    <nav class="filter-container" aria-label="Filtro de curiosidades">
+      <button class="btn-filter active" data-category="all">Todas</button>
+      <button class="btn-filter" data-category="historia">História</button>
+      <button class="btn-filter" data-category="natureza">Natureza</button>
+      <button class="btn-filter" data-category="arquitetura">Arquitetura</button>
+    </nav>
+
+    <!-- Grid onde as curiosidades serão renderizadas via JS -->
+    <section class="cards-grid" id="curiosities-grid"></section>
+
+    <footer>
+      <p>&copy; 2026 Guia de Cananéia • Desenvolvido em HTML/CSS/JS Unificado</p>
+    </footer>
+  </main>
+
+  <script>
+    /* ==========================================================================
+       6. JAVASCRIPT (Data-Driven e Renderização Dinâmica)
+       ========================================================================== */
+
+    // Base de dados das curiosidades
+    const curiosidadesData = [
+      {
+        id: 1,
+        title: "Povoado Mais Antigo do Brasil?",
+        category: "historia",
+        icon: "📜",
+        description: "Fundada oficialmente em 1531 por Martim Afonso de Sousa, Cananéia disputa com São Vicente o título de primeiro povoado fundado no Brasil. Registros indicam povoação anterior a 1502."
+      },
+      {
+        id: 2,
+        title: "O Misterioso Bacharel de Cananéia",
+        category: "historia",
+        icon: "🕵️‍♂️",
+        description: "Quando Martim Afonso chegou em 1531, encontrou Mestre Cosme Fernandes (o 'Bacharel'), um degredado espanhol que já vivia na região, dominava a língua indígena e liderava um entreposto."
+      },
+      {
+        id: 3,
+        title: "Berçário dos Botos-Cinza",
+        category: "natureza",
+        icon: "🐬",
+        description: "O estuário de Cananéia abriga uma das maiores populações de boto-cinza (*Sotalia guianensis*) do planeta. É comum vê-los nadando bem perto do calçadão do centro."
+      },
+      {
+        id: 4,
+        title: "Argamassa de Óleo de Baleia e Conchas",
+        category: "arquitetura",
+        icon: "🏛️",
+        description: "Os casarões coloniais dos séculos XVII e XVIII foram erguidos usando uma mistura de conchas moídas dos sambaquis, areia, barro e óleo de baleia para dar liga às pedras."
+      },
+      {
+        id: 5,
+        title: "Patrimônio Mundial da UNESCO",
+        category: "natureza",
+        icon: "🌿",
+        description: "A cidade integra o Complexo Estuarino-Lagunar de Cananéia-Iguape-Paranaguá, considerado pela UNESCO como um dos ecossistemas estuarinos mais produtivos da Terra."
+      },
+      {
+        id: 6,
+        title: "Igreja Fortificada contra Piratas",
+        category: "arquitetura",
+        icon: "⚔️",
+        description: "A Igreja Matriz de Nossa Senhora da Conceição (século XVI) foi construída com paredes espessas e sem janelas no térreo, funcionando como fortaleza contra ataques de piratas ingleses e franceses."
+      }
+    ];
+
+    // Mapeamento do DOM
+    const gridContainer = document.getElementById('curiosities-grid');
+    const filterButtons = document.querySelectorAll('.btn-filter');
+
+    // Estado local para likes
+    const likedCards = new Set();
+
+    // Função para renderizar os cards
+    function renderCards(category = 'all') {
+      gridContainer.innerHTML = '';
+
+      const filteredData = category === 'all' 
+        ? curiosidadesData 
+        : curiosidadesData.filter(item => item.category === category);
+
+      filteredData.forEach(item => {
+        const isLiked = likedCards.has(item.id);
+        const cardHTML = `
+          <article class="card">
+            <div>
+              <div class="card-header">
+                <span class="card-badge">${item.category}</span>
+                <span class="card-icon">${item.icon}</span>
+              </div>
+              <h2 class="card-title">${item.title}</h2>
+              <p class="card-body">${item.description}</p>
+            </div>
+            <div class="card-footer">
+              <button class="btn-like ${isLiked ? 'liked' : ''}" onclick="toggleLike(${item.id}, this)">
+                <span>${isLiked ? '❤️' : '🤍'}</span>
+                <span>${isLiked ? 'Curtido' : 'Curtir'}</span>
+              </button>
+            </div>
+          </article>
+        `;
+        gridContainer.insertAdjacentHTML('beforeend', cardHTML);
+      });
+    }
+
+    // Função de clique do Like
+    function toggleLike(id, btnElement) {
+      if (likedCards.has(id)) {
+        likedCards.delete(id);
+      } else {
+        likedCards.add(id);
+      }
+      
+      // Atualiza o estado da categoria atual sem perder o filtro
+      const activeFilter = document.querySelector('.btn-filter.active').dataset.category;
+      renderCards(activeFilter);
+    }
+
+    // Gerenciador de eventos para os filtros
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+        
+        const category = button.dataset.category;
+        renderCards(category);
+      });
+    });
+
+    // Inicialização da tela
+    document.addEventListener('DOMContentLoaded', () => renderCards());
+  </script>
+</body>
+</html>
